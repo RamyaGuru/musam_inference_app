@@ -1,0 +1,21 @@
+{
+    "name": "Holoscan CUDA 13 Dev",
+    "image": "nvcr.io/nvidia/clara-holoscan/holoscan:v3.9.0-cuda13",
+    "runArgs": [
+      "--runtime=nvidia",
+      "--gpus=all",
+      "--ulimit=stack=33554432"
+    ],
+    "postCreateCommand": "bash /workspaces/musam_inference_app/setup_conda_environment.sh",
+    "remoteEnv": {
+      "PYTHONPATH": "/opt/nvidia/holoscan/python/lib:${PYTHONPATH}"
+    },
+    "customizations": {
+      "vscode": {
+        "extensions": ["ms-python.python", "ms-vscode.cpptools"],
+        "settings": {
+          "python.defaultInterpreterPath": "/root/.local/share/mamba/envs/holosam/bin/python"
+        }
+      }
+    }
+  }

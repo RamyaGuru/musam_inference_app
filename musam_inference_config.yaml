@@ -1,0 +1,27 @@
+# Holoscan MicroSAM Inference Configuration
+
+inference:
+  backend: "trt"
+  model_path_map:
+    "microsam_encoder": "data/vit_t_encoder.onnx"
+  
+  pre_processor_map:
+    "microsam_encoder": ["format_converter"]
+  
+  inference_map:
+    "microsam_encoder":
+      - input_tensor: "image"
+        output_tensor: "image_embeddings"
+  
+  in_tensor_names: ["image"]
+  out_tensor_names: ["image_embeddings"]
+
+format_converter:
+  in_dtype: "rgb888"
+  out_dtype: "float32"
+  resize_height: 1024
+  resize_width: 1024
+  scale_min: 0.0
+  scale_max: 1.0
+
+
